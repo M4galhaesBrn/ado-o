@@ -1,0 +1,592 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  --bg-color: #fff8fa;
+  --panel-bg: #ffffff;
+  --text-color: #3f4854;
+  --text-muted: #687482;
+
+  --primary-neon: #d98294;
+  --secondary-neon: #7eb5cf;
+
+  --accent-green: #8fc7a7;
+  --accent-red: #d98294;
+
+  --border-color: #eadde1;
+}
+
+
+body.dark-mode {
+  --bg-color: #202a33;
+  --panel-bg: #2d3943;
+
+  --text-color: #ffffff;
+  --text-muted: #d5dce1;
+
+  --primary-neon: #f2a6b5;
+  --secondary-neon: #a9d8eb;
+
+  --accent-green: #a9d8bd;
+  --accent-red: #f2a6b5;
+
+  --border-color: #53616c;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+
+html {
+  font-size: 16px;
+}
+
+
+body {
+  font-family: 'Nunito', sans-serif;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  padding: 20px 10px;
+
+  line-height: 1.6;
+}
+
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* ==============================
+   BARRA SUPERIOR
+   ============================== */
+
+.top-bar {
+  max-width: 1000px;
+
+  margin: 0 auto 20px auto;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+.accessibility-controls {
+  display: flex;
+  gap: 8px;
+}
+
+
+.accessibility-controls button {
+  background: var(--panel-bg);
+  color: var(--text-color);
+
+  border: 1px solid var(--primary-neon);
+
+  padding: 8px 12px;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+
+.accessibility-controls button:hover {
+  background: var(--primary-neon);
+  color: #ffffff;
+}
+
+
+/* ==============================
+   CABEÇALHO
+   ============================== */
+
+.hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+
+.tag {
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary-neon),
+      var(--secondary-neon)
+    );
+
+  color: #ffffff;
+
+  font-family: 'Poppins', sans-serif;
+
+  font-weight: 700;
+
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  font-size: 0.8rem;
+
+  letter-spacing: 1px;
+}
+
+
+h1,
+h2,
+h3 {
+  font-family: 'Poppins', sans-serif;
+
+  text-transform: uppercase;
+}
+
+
+.hero h1 {
+  font-size: 2.2rem;
+
+  margin: 15px 0 10px 0;
+
+  color: var(--primary-neon);
+}
+
+
+.hero p {
+  color: var(--text-muted);
+
+  max-width: 700px;
+
+  margin: 0 auto;
+}
+
+
+.image-wrapper {
+  margin-top: 25px;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  border: 2px solid var(--primary-neon);
+
+  box-shadow:
+    0 0 15px rgba(217, 130, 148, 0.2);
+}
+
+
+.image-wrapper img {
+  width: 100%;
+
+  height: 350px;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+.image-credits {
+  font-size: 0.75rem;
+
+  color: var(--text-muted);
+
+  margin-top: 8px;
+
+  text-align: center;
+
+  display: block;
+}
+
+
+/* ==============================
+   CARDS
+   ============================== */
+
+.game-card {
+  background-color: var(--panel-bg);
+
+  padding: 24px;
+
+  border-radius: 18px;
+
+  border: 1px solid var(--border-color);
+
+  margin-bottom: 25px;
+}
+
+
+.game-card h2 {
+  margin-bottom: 10px;
+}
+
+
+.game-card p {
+  color: var(--text-muted);
+}
+
+
+/* ==============================
+   ABAS
+   ============================== */
+
+.adoption-section {
+  margin-bottom: 25px;
+}
+
+
+.tabs {
+  display: flex;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+
+.tab-button {
+  flex: 1;
+
+  padding: 14px 20px;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 20px;
+
+  background: var(--panel-bg);
+
+  color: var(--text-color);
+
+  font-family: 'Poppins', sans-serif;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+.tab-button:hover {
+  background: var(--secondary-neon);
+
+  color: #ffffff;
+}
+
+
+.tab-button.active {
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary-neon),
+      var(--secondary-neon)
+    );
+
+  color: #ffffff;
+
+  border-color: transparent;
+}
+
+
+.tab-content {
+  display: none;
+}
+
+
+.tab-content.active {
+  display: block;
+}
+
+
+.tab-content > h2 {
+  color: var(--primary-neon);
+
+  margin-bottom: 20px;
+}
+
+
+/* ==============================
+   ANIMAIS
+   ============================== */
+
+.animal-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 20px;
+}
+
+
+.animal-card {
+  background-color: var(--panel-bg);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+
+.animal-card img {
+  width: 100%;
+
+  height: 220px;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+.animal-info {
+  padding: 20px;
+}
+
+
+.animal-info h3 {
+  color: var(--primary-neon);
+
+  margin-bottom: 3px;
+}
+
+
+.animal-age {
+  color: var(--secondary-neon) !important;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+
+.animal-info p {
+  color: var(--text-muted);
+
+  margin-bottom: 15px;
+}
+
+
+/* ==============================
+   BOTÃO WHATSAPP
+   ============================== */
+
+.adopt-button {
+  width: 100%;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  padding: 11px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: var(--accent-green);
+
+  color: #ffffff;
+
+  font-family: 'Poppins', sans-serif;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  text-align: center;
+
+  text-decoration: none;
+}
+
+
+.adopt-button:hover {
+  filter: brightness(1.08);
+}
+
+
+/* ==============================
+   BOTÕES
+   ============================== */
+
+.btn-neon {
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary-neon),
+      var(--secondary-neon)
+    );
+
+  color: #ffffff;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  font-family: 'Poppins', sans-serif;
+
+  font-weight: bold;
+
+  border-radius: 20px;
+
+  cursor: pointer;
+
+  text-align: center;
+}
+
+
+.btn-neon:hover {
+  filter: brightness(1.1);
+}
+
+
+.cta-box {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+
+.link-saibamais {
+  display: inline-block;
+
+  text-decoration: none;
+
+  padding: 14px 24px;
+
+  font-size: 0.95rem;
+}
+
+
+/* ==============================
+   SIMULADOR
+   ============================== */
+
+.input-group {
+  margin-top: 15px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.input-group label {
+  color: var(--text-color);
+
+  font-weight: 600;
+}
+
+
+.input-wrapper {
+  display: flex;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+
+input[type="number"] {
+  flex: 1;
+
+  min-width: 180px;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--border-color);
+
+  background: var(--bg-color);
+
+  color: var(--text-color);
+
+  font-size: 1rem;
+}
+
+
+.result-box {
+  margin-top: 20px;
+
+  padding: 15px;
+
+  background-color:
+    rgba(143, 199, 167, 0.15);
+
+  border: 1px solid var(--accent-green);
+
+  border-radius: 14px;
+}
+
+
+.result-box h3 {
+  color: var(--accent-green);
+
+  margin-bottom: 8px;
+}
+
+
+.result-box p {
+  color: var(--text-color);
+}
+
+
+.hidden {
+  display: none;
+}
+
+
+/* ==============================
+   CONCLUSÃO
+   ============================== */
+
+.conclusion-card {
+  border: 1px solid var(--primary-neon);
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--panel-bg) 0%,
+      rgba(217, 130, 148, 0.08) 100%
+    );
+}
+
+
+.conclusion-card p {
+  margin-top: 10px;
+
+  color: var(--text-muted);
+}
+
+
+/* ==============================
+   RODAPÉ
+   ============================== */
+
+footer {
+  text-align: center;
+
+  padding: 20px;
+
+  color: var(--text-muted);
+
+  font-size: 0.9rem;
+}
